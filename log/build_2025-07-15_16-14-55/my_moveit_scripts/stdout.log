@@ -1,0 +1,51 @@
+[  9%] Built target joint_space_trajectory
+[ 18%] Built target goal_pose_trajectory
+[ 27%] Built target double_motion_trajectory
+[ 36%] Built target pick_n_place_trajectory
+[ 50%] Built target approach_retreat_trajectory
+[ 63%] Built target draw_x_cartesian_trajectory
+[ 63%] Built target kinematics_plugin_trajectory
+[ 72%] Built target gripper_control
+[ 81%] Built target cartesian_trajectory
+[ 90%] Built target moveit_follow_target
+[100%] Built target perception_pick_n_place
+-- Install configuration: ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/joint_space_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/goal_pose_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/double_motion_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/gripper_control
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/approach_retreat_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/draw_x_cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/kinematics_plugin_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/pick_n_place_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/moveit_follow_target
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/kinematics_plugin_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/gripper_control.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/pick_n_place_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/ready_to_move.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/draw_x_cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/perception_pick_n_place.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/joint_space_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/goal_pose_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/moveit_follow_target.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/double_motion_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/approach_retreat_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/package_run_dependencies/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/parent_prefix_path/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.bash
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.zsh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.dsv
+-- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/packages/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig-version.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.xml

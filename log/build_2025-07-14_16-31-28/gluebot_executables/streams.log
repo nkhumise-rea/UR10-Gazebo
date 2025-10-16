@@ -1,0 +1,29 @@
+[0.023s] Invoking command in '/home/rea/jazzy_glues_ws/build/gluebot_executables': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/gluebot_executables -- -j24 -l24
+[0.105s] [ 25%] [32mBuilding CXX object CMakeFiles/pose_bridge_node.dir/src/pose_bridge_node.cpp.o[0m
+[0.107s] [ 75%] Built target simple_moveit_interface
+[3.478s] [100%] [32m[1mLinking CXX executable pose_bridge_node[0m
+[3.634s] [100%] Built target pose_bridge_node
+[3.644s] Invoked command in '/home/rea/jazzy_glues_ws/build/gluebot_executables' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/gluebot_executables -- -j24 -l24
+[3.644s] Invoking command in '/home/rea/jazzy_glues_ws/build/gluebot_executables': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/gluebot_executables
+[3.650s] -- Install configuration: ""
+[3.651s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/lib/gluebot_executables/simple_moveit_interface
+[3.651s] -- Installing: /home/rea/jazzy_glues_ws/install/gluebot_executables/lib/gluebot_executables/pose_bridge_node
+[3.652s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/gluebot_executables/lib/gluebot_executables/pose_bridge_node" to ""
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/lib/gluebot_executables/pointcloud2_frame_remap.py
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/lib/gluebot_executables/object_detection.py
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/ament_index/resource_index/package_run_dependencies/gluebot_executables
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/ament_index/resource_index/parent_prefix_path/gluebot_executables
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/environment/ament_prefix_path.sh
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/environment/ament_prefix_path.dsv
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/environment/path.sh
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/environment/path.dsv
+[3.652s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/local_setup.bash
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/local_setup.sh
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/local_setup.zsh
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/local_setup.dsv
+[3.653s] -- Installing: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/package.dsv
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/ament_index/resource_index/packages/gluebot_executables
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/cmake/gluebot_executablesConfig.cmake
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/cmake/gluebot_executablesConfig-version.cmake
+[3.653s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_executables/share/gluebot_executables/package.xml
+[3.654s] Invoked command in '/home/rea/jazzy_glues_ws/build/gluebot_executables' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/gluebot_executables

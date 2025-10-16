@@ -1,0 +1,24 @@
+-- Install configuration: ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/config
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/config/gluebot_controllers.yaml
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/launch
+-- Installing: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/launch/perception_controller.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/launch/controller.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/rviz
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/rviz/rvig_config.rviz
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/rviz/perception.rviz
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/ament_index/resource_index/package_run_dependencies/gluebot_controller
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/ament_index/resource_index/parent_prefix_path/gluebot_controller
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/environment/ament_prefix_path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/environment/path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/environment/path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/local_setup.bash
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/local_setup.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/local_setup.zsh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/local_setup.dsv
+-- Installing: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/package.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/ament_index/resource_index/packages/gluebot_controller
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/cmake/gluebot_controllerConfig.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/cmake/gluebot_controllerConfig-version.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/gluebot_controller/share/gluebot_controller/package.xml

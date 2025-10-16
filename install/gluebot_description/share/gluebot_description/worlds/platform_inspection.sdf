@@ -1,0 +1,3586 @@
+<?xml version="1.0"?>
+<!-- <sdf version="1.12"> -->
+<sdf version="1.11">
+  <!-- <world name="mesh_inspect_world"> -->
+   <world name='empty'>
+  
+    <!-- Physics -->
+    
+    <!-- my_original -->
+    <!-- <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics> -->
+
+    <!-- from AndrejOrsula github repo -->
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'> 
+      <engine>
+        <filename>gz-physics-dartsim-plugin</filename>
+      </engine>
+      <dart>
+        <collision_detector>bullet</collision_detector>
+      </dart>
+    </plugin>
+    <physics name='physics_config' type='dart'>
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- from chatgpt solution 1 (fails) -->
+    <!-- <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'> 
+      <engine>
+        <filename>gz-physics-ode-plugin</filename>
+      </engine>
+    </plugin>
+    <physics name='physics_config' type='ode'>
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics> -->
+    
+    <!-- from chatgpt solution 2 (works but contact gap) -->
+    <!-- <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'> 
+      <engine>
+        <filename>gz-physics-bullet-featherstone-plugin</filename>
+      </engine>
+    </plugin>
+    <physics name='physics_config' type='bullet'>
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics> -->
+
+
+    <!-- Scene -->
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    
+    <!-- User Commands (transform control) -->
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    
+    <!-- Contact  -->
+    <plugin name='gz::sim::systems::Contact' filename='gz-sim-contact-system'/>
+
+    <!-- Camera, ref Udemy course --><!-- sensor added -->
+    <!--<plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'> 
+      <render_engine>ogre2</render_engine>
+    </plugin>-->
+
+    <!-- squeeze_film_plugin -->
+    <!-- <plugin filename="libsqueeze_film.so"
+            name="squeeze_film::SqueezeFilm">
+    </plugin> -->
+
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <!-- <ambient>0.4 0.4 0.4 1</ambient> -->
+      <ambient>0.8 0.8 0.8 0.8</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+      <grid>false</grid> <!-- remove grid -->
+    </scene>
+
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.800000012 0.800000012 0.800000012 1</ambient>
+            <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+            <specular>0.800000012 0.800000012 0.800000012 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+
+    <!-- testing bed -->
+    <model name="platform">
+      <!-- <pose>0.75 0.350 0.0125 1.5707963 0 -1.5707963</pose> --> <!-- v1 -->
+       <pose>0.8 0.20 0 1.5707963 0 -1.5707963</pose> <!-- v2 -->
+       <!-- 0.8 0.20 0.025 1.5707963 0 -1.5707963 -->
+      <static>true</static>
+      <link name="platform_link">
+        
+        <visual name="platform_visual">
+          <geometry>
+            <mesh>
+              <uri>file:///home/rea/glue_ws/src/gluebot_description/meshes/platform_v2.stl</uri>
+              <scale>0.001 0.001 0.001</scale> <!-- Change values here to scale -->
+            </mesh>
+          </geometry>
+          <material>
+            <!--<ambient>0.3 0.3 0.3 1</ambient> -->  <!-- darker ambient -->
+            <diffuse>0.8 0.3 0.3 1</diffuse>  
+            <specular>0.8 0.8 0.8 1</specular> <!-- shiny surface -->
+            <!-- <emissive>0.0 0.0 0.0 1</emissive> -->
+             <!-- <script>
+                <uri>package://gluebot_description/materials/scripts</uri>
+                <uri>package://gluebot_description/materials/textures</uri>
+                <name>Annulus/Marker</name>
+             </script> -->
+          </material>
+        </visual>
+
+        <!-- adding marker --> <!-- 0.046 -->
+        <visual name="marker_on_table">
+          <pose>-0.15 0.046 0.0 -1.5707963 0 0</pose> 
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>0.2 0.2</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>1 1 1 1</ambient>
+            <diffuse>1 1 1 1</diffuse>    
+            <pbr>
+              <metal>
+                <!-- <albedo_map>package://gluebot_description/materials/textures/annulus_marker.png</albedo_map> -->
+                <!-- <albedo_map>package://gluebot_description/materials/textures/marker.png</albedo_map> -->
+                <albedo_map>package://gluebot_description/materials/textures/red_marker.png</albedo_map>
+                <roughness>1.0</roughness>
+                <metalness>0.0</metalness>
+              </metal>
+            </pbr>
+             <!-- <script>
+                <uri>package://gluebot_description/materials/scripts</uri>
+                <uri>package://gluebot_description/materials/textures</uri>
+                <name>Annulus/Marker</name>
+             </script>-->
+          </material>
+        </visual>
+
+        <collision name="platform_collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/rea/glue_ws/src/gluebot_description/meshes/platform_v2.stl</uri>
+              <scale>0.001 0.001 0.001</scale> <!-- Change values here to scale -->
+            </mesh>
+          </geometry>
+
+          <!-- testing contact -->
+          <surface>
+            <contact>
+              <ode>
+                <min_depth>0.0001</min_depth>
+              </ode>
+            </contact>
+          </surface>
+
+        </collision>
+      </link>
+    </model>
+
+    <!-- Object to throw 0.101 -->
+    <model name="throwing_object">
+      <!-- <pose relative_to="platform::platform_link">0.35 0.06 -0.1 0.0 0 0</pose> --> <!-- v1 -->
+      <pose relative_to="platform::platform_link">0.25 0.101 -0.1 0.0 0 0</pose> <!-- v2 -->
+      <link name="throwing_object_link">
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00125</ixx>
+            <iyy>0.00125</iyy>
+            <izz>0.0005</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+           <mass>1.2</mass>
+        </inertial>
+        <collision name="throwing_object_collision">
+          <geometry>
+            <box>
+              <size>0.05 0.10 0.05</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>2.0</mu>
+                <mu2>2.0</mu2>
+              </ode>
+            </friction>
+
+            <!-- testing contact -->
+            <!-- <contact>
+              <ode>
+                <min_depth>0.0001</min_depth>
+              </ode>
+            </contact> -->
+
+          </surface>
+        </collision>
+        <visual name="throwing_object_visual">
+          <geometry>
+            <box>
+              <size>0.05 0.10 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.0 0.9 0.0 1</diffuse>
+            <specular>0.4 0.4 0.4 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- prism -->
+    <model name="pick_object">
+      <pose relative_to="platform::platform_link">0.25 0.075 0.05 -1.5707963 0 0</pose> <!-- box_test -->
+      <link name="pick_object_link">
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <!-- 
+          <inertia>
+            <ixx>0.0005</ixx>
+            <iyy>0.0005</iyy>
+            <izz>0.0005</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+          <mass>1.2</mass> 
+           -->
+          <!-- <inertia>
+            <ixx>0.00016666666666666672</ixx>
+            <iyy>0.00016666666666666672</iyy>
+            <izz>0.00016666666666666672</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia> -->
+          <inertia>
+            <ixx>0.00020333333333333336</ixx>
+            <iyy>0.00016666666666666672</iyy>
+            <izz>0.00020333333333333336</izz>
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>
+            <iyz>0.0</iyz>
+          </inertia>
+           <mass>0.4</mass>
+        </inertial>
+        <collision name="pick_object_collision">
+          <geometry>
+            <box>
+              <!-- original-->
+              <!-- <size>0.05 0.05 0.05</size>  -->
+              <size>0.05 0.05 0.05</size> 
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <!--
+                <mu>2.0</mu>
+                <mu2>2.0</mu2> 
+                -->
+                <mu>10.0</mu>
+                <mu2>10.0</mu2>
+              </ode>
+              <bullet>
+                <friction>10.0</friction>
+                <friction2>10.0</friction2>
+              </bullet>
+            </friction>
+          </surface>
+        </collision>
+
+        <visual name="pick_object_visual">
+          <geometry>
+            <box>
+              <!-- original-->
+              <!-- <size>0.05 0.05 0.05</size>  -->
+               <size>0.05 0.05 0.05</size> 
+            </box> 
+          </geometry>
+          <material>
+            <diffuse>0.0 0.0 0.9 1</diffuse>
+            <specular>0.4 0.4 0.4 1</specular>
+          </material>
+        </visual>
+      </link>
+
+      <!-- <plugin filename="gz-sim-touchplugin-system" 
+      name="gz::sim::systems::TouchPlugin">
+        <target>robotiq_85_left_finger_tip_link</target>
+        <namespace>pick_object_touched_by_rightFinger</namespace>
+        <time>0.001</time>
+        <enabled>true</enabled>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+    </plugin>
+
+      <plugin filename="gz-sim-touchplugin-system" 
+      name="gz::sim::systems::TouchPlugin">
+        <target>robotiq_85_right_finger_tip_link</target>
+        <namespace>pick_object_touched_by_rightFinger</namespace>
+        <time>0.001</time>
+        <enabled>true</enabled>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+    </plugin> -->
+
+    </model>
+
+    <!-- glue blob -->
+    <model name="glue_blob">
+      <!-- <pose relative_to="platform::platform_link">-0.2 0.025 0.0 1.5707963 0 0</pose> v1 -->
+      <!-- <pose relative_to="platform::platform_link">-0.15 0.05 0.0 1.5707963 0 0</pose> v2 -->
+      <pose relative_to="platform::platform_link">-0.65 0.047 0.0 1.5707963 0 0</pose> <!-- v2 -->
+      <!-- <static>false</static> -->
+      <link name="glue_blob_link1">
+        <!-- inertial properties -->
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <inertia>
+            <ixx>0.00001</ixx> <!-- 1e-5 -->
+            <iyy>0.00001</iyy> <!-- 1e-5 -->
+            <izz>0.000001</izz> <!-- 1e-6 -->
+            <ixy>0.0</ixy>
+            <ixz>0.0</ixz>            
+            <iyz>0.0</iyz>
+          </inertia>
+          <!-- <mass>0.05</mass> -->
+           <mass>0.10</mass>
+        </inertial>
+        <!-- visual appearance -->
+        <visual name="glue_blob_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.0125</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <material> <!-- name="epoxy_color" -->
+            <diffuse>0.6 0.8 0.8 0.7</diffuse> <!-- semi-transparent bluish -->
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <!-- collision geometry -->
+         <collision name="glue_blob_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.025</radius>
+              <length>0.01</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <contact>
+              <ode>
+                <kp>100</kp> <!-- initial stiffness -->
+                <kd>1.0</kd> <!-- initial damping -->
+                <max_vel>0.01</max_vel>
+                <min_depth>0.0001</min_depth>
+              </ode>
+            </contact>
+            <friction>
+              <ode>
+                <mu>2.0</mu>
+                <mu2>2.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+         </collision>
+        
+         <sensor name="glue_contact_sensor" type="contact">
+            <contact>
+                <collision>glue_blob_collision</collision>
+                <topic>/world/empty/glueblob/contact</topic>
+            </contact>
+        <always_on>1</always_on>
+        <update_rate>5</update_rate>
+        </sensor>
+        
+
+
+        <!-- <plugin name="glue_curing_plugin" filename="libglue_curing_plugin.so"/> -->
+        </link>
+
+        <!-- <plugin filename="libsqueeze_film.so"
+            name="squeeze_film::SqueezeFilm">
+        </plugin> -->
+    </model>
+
+    <model name="soft_blob">
+      <pose relative_to="platform::platform_link">-0.1605 0.048 -0.0105 0 0 0</pose>
+      <static>false</static>
+      <link name="link000">
+        <pose>0.0 0.0 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.0 0.0 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link001">
+        <pose>0.0 0.0 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link002">
+        <pose>0.0 0.0 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link003">
+        <pose>0.0 0.0 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link004">
+        <pose>0.0 0.0 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link010">
+        <pose>0.0 0.00525 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link011">
+        <pose>0.0 0.00525 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link012">
+        <pose>0.0 0.00525 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link013">
+        <pose>0.0 0.00525 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link014">
+        <pose>0.0 0.00525 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link020">
+        <pose>0.0 0.0105 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link021">
+        <pose>0.0 0.0105 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link022">
+        <pose>0.0 0.0105 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link023">
+        <pose>0.0 0.0105 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link024">
+        <pose>0.0 0.0105 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link030">
+        <pose>0.0 0.01575 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link031">
+        <pose>0.0 0.01575 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link032">
+        <pose>0.0 0.01575 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link033">
+        <pose>0.0 0.01575 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link034">
+        <pose>0.0 0.01575 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link040">
+        <pose>0.0 0.021 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link041">
+        <pose>0.0 0.021 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link042">
+        <pose>0.0 0.021 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link043">
+        <pose>0.0 0.021 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link044">
+        <pose>0.0 0.021 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link100">
+        <pose>0.00525 0.0 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link101">
+        <pose>0.00525 0.0 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link102">
+        <pose>0.00525 0.0 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link103">
+        <pose>0.00525 0.0 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link104">
+        <pose>0.00525 0.0 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link110">
+        <pose>0.00525 0.00525 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link111">
+        <pose>0.00525 0.00525 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link112">
+        <pose>0.00525 0.00525 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link113">
+        <pose>0.00525 0.00525 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link114">
+        <pose>0.00525 0.00525 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link120">
+        <pose>0.00525 0.0105 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link121">
+        <pose>0.00525 0.0105 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link122">
+        <pose>0.00525 0.0105 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link123">
+        <pose>0.00525 0.0105 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link124">
+        <pose>0.00525 0.0105 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link130">
+        <pose>0.00525 0.01575 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link131">
+        <pose>0.00525 0.01575 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link132">
+        <pose>0.00525 0.01575 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link133">
+        <pose>0.00525 0.01575 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link134">
+        <pose>0.00525 0.01575 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link140">
+        <pose>0.00525 0.021 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link141">
+        <pose>0.00525 0.021 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link142">
+        <pose>0.00525 0.021 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link143">
+        <pose>0.00525 0.021 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link144">
+        <pose>0.00525 0.021 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link200">
+        <pose>0.0105 0.0 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link201">
+        <pose>0.0105 0.0 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link202">
+        <pose>0.0105 0.0 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link203">
+        <pose>0.0105 0.0 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link204">
+        <pose>0.0105 0.0 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link210">
+        <pose>0.0105 0.00525 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link211">
+        <pose>0.0105 0.00525 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link212">
+        <pose>0.0105 0.00525 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link213">
+        <pose>0.0105 0.00525 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link214">
+        <pose>0.0105 0.00525 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link220">
+        <pose>0.0105 0.0105 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link221">
+        <pose>0.0105 0.0105 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link222">
+        <pose>0.0105 0.0105 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link223">
+        <pose>0.0105 0.0105 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link224">
+        <pose>0.0105 0.0105 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link230">
+        <pose>0.0105 0.01575 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link231">
+        <pose>0.0105 0.01575 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link232">
+        <pose>0.0105 0.01575 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link233">
+        <pose>0.0105 0.01575 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link234">
+        <pose>0.0105 0.01575 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link240">
+        <pose>0.0105 0.021 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link241">
+        <pose>0.0105 0.021 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link242">
+        <pose>0.0105 0.021 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link243">
+        <pose>0.0105 0.021 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link244">
+        <pose>0.0105 0.021 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link300">
+        <pose>0.01575 0.0 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link301">
+        <pose>0.01575 0.0 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link302">
+        <pose>0.01575 0.0 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link303">
+        <pose>0.01575 0.0 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link304">
+        <pose>0.01575 0.0 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link310">
+        <pose>0.01575 0.00525 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link311">
+        <pose>0.01575 0.00525 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link312">
+        <pose>0.01575 0.00525 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link313">
+        <pose>0.01575 0.00525 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link314">
+        <pose>0.01575 0.00525 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link320">
+        <pose>0.01575 0.0105 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link321">
+        <pose>0.01575 0.0105 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link322">
+        <pose>0.01575 0.0105 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link323">
+        <pose>0.01575 0.0105 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link324">
+        <pose>0.01575 0.0105 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link330">
+        <pose>0.01575 0.01575 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link331">
+        <pose>0.01575 0.01575 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link332">
+        <pose>0.01575 0.01575 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link333">
+        <pose>0.01575 0.01575 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link334">
+        <pose>0.01575 0.01575 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link340">
+        <pose>0.01575 0.021 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link341">
+        <pose>0.01575 0.021 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link342">
+        <pose>0.01575 0.021 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link343">
+        <pose>0.01575 0.021 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link344">
+        <pose>0.01575 0.021 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link400">
+        <pose>0.021 0.0 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link401">
+        <pose>0.021 0.0 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link402">
+        <pose>0.021 0.0 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link403">
+        <pose>0.021 0.0 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link404">
+        <pose>0.021 0.0 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link410">
+        <pose>0.021 0.00525 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link411">
+        <pose>0.021 0.00525 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link412">
+        <pose>0.021 0.00525 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link413">
+        <pose>0.021 0.00525 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link414">
+        <pose>0.021 0.00525 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link420">
+        <pose>0.021 0.0105 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link421">
+        <pose>0.021 0.0105 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link422">
+        <pose>0.021 0.0105 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link423">
+        <pose>0.021 0.0105 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link424">
+        <pose>0.021 0.0105 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link430">
+        <pose>0.021 0.01575 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link431">
+        <pose>0.021 0.01575 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link432">
+        <pose>0.021 0.01575 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link433">
+        <pose>0.021 0.01575 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link434">
+        <pose>0.021 0.01575 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link440">
+        <pose>0.021 0.021 0.0 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link441">
+        <pose>0.021 0.021 0.00525 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link442">
+        <pose>0.021 0.021 0.0105 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link443">
+        <pose>0.021 0.021 0.01575 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <link name="link444">
+        <pose>0.021 0.021 0.021 0 0 0</pose>
+        <inertial>
+          <inertia><ixx>1.284453246389577e-09</ixx><iyy>1.284453246389577e-09</iyy><izz>1.284453246389577e-09</izz><ixy>0.0</ixy><ixz>0.0</ixz><iyz>0.0</iyz></inertia>
+          <mass>0.0005137812985558307</mass>
+        </inertial>
+        <collision name="col">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <surface>
+            <contact><ode><kp>100</kp><kd>1.0</kd><max_vel>0.01</max_vel><min_depth>0.0001</min_depth></ode></contact>
+          </surface>
+        </collision>
+        <visual name="vis">
+          <geometry><sphere><radius>0.0025</radius></sphere></geometry>
+          <material><diffuse>0.9 0.9 0.9 1</diffuse><specular>0.4 0.4 0.4 1</specular></material>
+        </visual>
+      </link>
+      <joint name="joint_link000_link001" type="revolute">
+        <parent>link000</parent>
+        <child>link001</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link001_link002" type="revolute">
+        <parent>link001</parent>
+        <child>link002</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link002_link003" type="revolute">
+        <parent>link002</parent>
+        <child>link003</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link003_link004" type="revolute">
+        <parent>link003</parent>
+        <child>link004</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link000_link010" type="revolute">
+        <parent>link000</parent>
+        <child>link010</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link001_link011" type="revolute">
+        <parent>link001</parent>
+        <child>link011</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link002_link012" type="revolute">
+        <parent>link002</parent>
+        <child>link012</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link003_link013" type="revolute">
+        <parent>link003</parent>
+        <child>link013</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link004_link014" type="revolute">
+        <parent>link004</parent>
+        <child>link014</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link010_link020" type="revolute">
+        <parent>link010</parent>
+        <child>link020</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link011_link021" type="revolute">
+        <parent>link011</parent>
+        <child>link021</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link012_link022" type="revolute">
+        <parent>link012</parent>
+        <child>link022</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link013_link023" type="revolute">
+        <parent>link013</parent>
+        <child>link023</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link014_link024" type="revolute">
+        <parent>link014</parent>
+        <child>link024</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link020_link030" type="revolute">
+        <parent>link020</parent>
+        <child>link030</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link021_link031" type="revolute">
+        <parent>link021</parent>
+        <child>link031</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link022_link032" type="revolute">
+        <parent>link022</parent>
+        <child>link032</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link023_link033" type="revolute">
+        <parent>link023</parent>
+        <child>link033</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link024_link034" type="revolute">
+        <parent>link024</parent>
+        <child>link034</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link030_link040" type="revolute">
+        <parent>link030</parent>
+        <child>link040</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link031_link041" type="revolute">
+        <parent>link031</parent>
+        <child>link041</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link032_link042" type="revolute">
+        <parent>link032</parent>
+        <child>link042</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link033_link043" type="revolute">
+        <parent>link033</parent>
+        <child>link043</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link034_link044" type="revolute">
+        <parent>link034</parent>
+        <child>link044</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link000_link100" type="revolute">
+        <parent>link000</parent>
+        <child>link100</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link001_link101" type="revolute">
+        <parent>link001</parent>
+        <child>link101</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link002_link102" type="revolute">
+        <parent>link002</parent>
+        <child>link102</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link003_link103" type="revolute">
+        <parent>link003</parent>
+        <child>link103</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link004_link104" type="revolute">
+        <parent>link004</parent>
+        <child>link104</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link010_link110" type="revolute">
+        <parent>link010</parent>
+        <child>link110</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link011_link111" type="revolute">
+        <parent>link011</parent>
+        <child>link111</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link012_link112" type="revolute">
+        <parent>link012</parent>
+        <child>link112</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link013_link113" type="revolute">
+        <parent>link013</parent>
+        <child>link113</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link014_link114" type="revolute">
+        <parent>link014</parent>
+        <child>link114</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link020_link120" type="revolute">
+        <parent>link020</parent>
+        <child>link120</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link021_link121" type="revolute">
+        <parent>link021</parent>
+        <child>link121</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link022_link122" type="revolute">
+        <parent>link022</parent>
+        <child>link122</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link023_link123" type="revolute">
+        <parent>link023</parent>
+        <child>link123</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link024_link124" type="revolute">
+        <parent>link024</parent>
+        <child>link124</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link030_link130" type="revolute">
+        <parent>link030</parent>
+        <child>link130</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link031_link131" type="revolute">
+        <parent>link031</parent>
+        <child>link131</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link032_link132" type="revolute">
+        <parent>link032</parent>
+        <child>link132</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link033_link133" type="revolute">
+        <parent>link033</parent>
+        <child>link133</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link034_link134" type="revolute">
+        <parent>link034</parent>
+        <child>link134</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link040_link140" type="revolute">
+        <parent>link040</parent>
+        <child>link140</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link041_link141" type="revolute">
+        <parent>link041</parent>
+        <child>link141</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link042_link142" type="revolute">
+        <parent>link042</parent>
+        <child>link142</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link043_link143" type="revolute">
+        <parent>link043</parent>
+        <child>link143</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link044_link144" type="revolute">
+        <parent>link044</parent>
+        <child>link144</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link100_link200" type="revolute">
+        <parent>link100</parent>
+        <child>link200</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link101_link201" type="revolute">
+        <parent>link101</parent>
+        <child>link201</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link102_link202" type="revolute">
+        <parent>link102</parent>
+        <child>link202</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link103_link203" type="revolute">
+        <parent>link103</parent>
+        <child>link203</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link104_link204" type="revolute">
+        <parent>link104</parent>
+        <child>link204</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link110_link210" type="revolute">
+        <parent>link110</parent>
+        <child>link210</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link111_link211" type="revolute">
+        <parent>link111</parent>
+        <child>link211</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link112_link212" type="revolute">
+        <parent>link112</parent>
+        <child>link212</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link113_link213" type="revolute">
+        <parent>link113</parent>
+        <child>link213</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link114_link214" type="revolute">
+        <parent>link114</parent>
+        <child>link214</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link120_link220" type="revolute">
+        <parent>link120</parent>
+        <child>link220</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link121_link221" type="revolute">
+        <parent>link121</parent>
+        <child>link221</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link122_link222" type="revolute">
+        <parent>link122</parent>
+        <child>link222</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link123_link223" type="revolute">
+        <parent>link123</parent>
+        <child>link223</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link124_link224" type="revolute">
+        <parent>link124</parent>
+        <child>link224</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link130_link230" type="revolute">
+        <parent>link130</parent>
+        <child>link230</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link131_link231" type="revolute">
+        <parent>link131</parent>
+        <child>link231</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link132_link232" type="revolute">
+        <parent>link132</parent>
+        <child>link232</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link133_link233" type="revolute">
+        <parent>link133</parent>
+        <child>link233</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link134_link234" type="revolute">
+        <parent>link134</parent>
+        <child>link234</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link140_link240" type="revolute">
+        <parent>link140</parent>
+        <child>link240</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link141_link241" type="revolute">
+        <parent>link141</parent>
+        <child>link241</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link142_link242" type="revolute">
+        <parent>link142</parent>
+        <child>link242</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link143_link243" type="revolute">
+        <parent>link143</parent>
+        <child>link243</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link144_link244" type="revolute">
+        <parent>link144</parent>
+        <child>link244</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link200_link300" type="revolute">
+        <parent>link200</parent>
+        <child>link300</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link201_link301" type="revolute">
+        <parent>link201</parent>
+        <child>link301</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link202_link302" type="revolute">
+        <parent>link202</parent>
+        <child>link302</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link203_link303" type="revolute">
+        <parent>link203</parent>
+        <child>link303</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link204_link304" type="revolute">
+        <parent>link204</parent>
+        <child>link304</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link210_link310" type="revolute">
+        <parent>link210</parent>
+        <child>link310</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link211_link311" type="revolute">
+        <parent>link211</parent>
+        <child>link311</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link212_link312" type="revolute">
+        <parent>link212</parent>
+        <child>link312</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link213_link313" type="revolute">
+        <parent>link213</parent>
+        <child>link313</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link214_link314" type="revolute">
+        <parent>link214</parent>
+        <child>link314</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link220_link320" type="revolute">
+        <parent>link220</parent>
+        <child>link320</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link221_link321" type="revolute">
+        <parent>link221</parent>
+        <child>link321</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link222_link322" type="revolute">
+        <parent>link222</parent>
+        <child>link322</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link223_link323" type="revolute">
+        <parent>link223</parent>
+        <child>link323</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link224_link324" type="revolute">
+        <parent>link224</parent>
+        <child>link324</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link230_link330" type="revolute">
+        <parent>link230</parent>
+        <child>link330</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link231_link331" type="revolute">
+        <parent>link231</parent>
+        <child>link331</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link232_link332" type="revolute">
+        <parent>link232</parent>
+        <child>link332</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link233_link333" type="revolute">
+        <parent>link233</parent>
+        <child>link333</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link234_link334" type="revolute">
+        <parent>link234</parent>
+        <child>link334</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link240_link340" type="revolute">
+        <parent>link240</parent>
+        <child>link340</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link241_link341" type="revolute">
+        <parent>link241</parent>
+        <child>link341</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link242_link342" type="revolute">
+        <parent>link242</parent>
+        <child>link342</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link243_link343" type="revolute">
+        <parent>link243</parent>
+        <child>link343</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link244_link344" type="revolute">
+        <parent>link244</parent>
+        <child>link344</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link300_link400" type="revolute">
+        <parent>link300</parent>
+        <child>link400</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link301_link401" type="revolute">
+        <parent>link301</parent>
+        <child>link401</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link302_link402" type="revolute">
+        <parent>link302</parent>
+        <child>link402</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link303_link403" type="revolute">
+        <parent>link303</parent>
+        <child>link403</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link304_link404" type="revolute">
+        <parent>link304</parent>
+        <child>link404</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link310_link410" type="revolute">
+        <parent>link310</parent>
+        <child>link410</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link311_link411" type="revolute">
+        <parent>link311</parent>
+        <child>link411</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link312_link412" type="revolute">
+        <parent>link312</parent>
+        <child>link412</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link313_link413" type="revolute">
+        <parent>link313</parent>
+        <child>link413</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link314_link414" type="revolute">
+        <parent>link314</parent>
+        <child>link414</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link320_link420" type="revolute">
+        <parent>link320</parent>
+        <child>link420</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link321_link421" type="revolute">
+        <parent>link321</parent>
+        <child>link421</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link322_link422" type="revolute">
+        <parent>link322</parent>
+        <child>link422</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link323_link423" type="revolute">
+        <parent>link323</parent>
+        <child>link423</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link324_link424" type="revolute">
+        <parent>link324</parent>
+        <child>link424</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link330_link430" type="revolute">
+        <parent>link330</parent>
+        <child>link430</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link331_link431" type="revolute">
+        <parent>link331</parent>
+        <child>link431</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link332_link432" type="revolute">
+        <parent>link332</parent>
+        <child>link432</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link333_link433" type="revolute">
+        <parent>link333</parent>
+        <child>link433</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link334_link434" type="revolute">
+        <parent>link334</parent>
+        <child>link434</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link340_link440" type="revolute">
+        <parent>link340</parent>
+        <child>link440</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link341_link441" type="revolute">
+        <parent>link341</parent>
+        <child>link441</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link342_link442" type="revolute">
+        <parent>link342</parent>
+        <child>link442</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link343_link443" type="revolute">
+        <parent>link343</parent>
+        <child>link443</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+      <joint name="joint_link344_link444" type="revolute">
+        <parent>link344</parent>
+        <child>link444</child>
+        <axis> <xyz>0 0 1</xyz> 
+          <limit><lower>-3.14</lower><upper>3.14</upper></limit>
+          <dynamics><spring_stiffness>0.125</spring_stiffness><damping>0.015</damping></dynamics>
+        </axis>
+      </joint>
+    </model>
+
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+
+  </world>
+</sdf>

@@ -1,0 +1,2 @@
+source;share/grasp_fix_plugin/environment/ament_prefix_path.sh
+source;share/grasp_fix_plugin/environment/path.sh

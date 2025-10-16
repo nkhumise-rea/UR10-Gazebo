@@ -1,0 +1,4 @@
+source;share/squeeze_film/local_setup.bash
+source;share/squeeze_film/local_setup.dsv
+source;share/squeeze_film/local_setup.sh
+source;share/squeeze_film/local_setup.zsh

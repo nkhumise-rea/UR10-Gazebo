@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<robot name="arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- variables -->
+    <xacro:property name="PI" value="3.141592653589793"/>
+
+    <ros2_control type="system" name="RobotSystem">
+        <xacro:if value="$(arg is_ignition)"> <!-- checks old_version [humble] -->
+            <hardware> <!-- hardware interface for simulated robot -->
+                <plugin>ign_ros2_control/IgnitionSystem</plugin>
+            </hardware>
+        </xacro:if>
+        <xacro:unless value="$(arg is_ignition)"> <!-- checks newer_version [>=iron] -->
+            <hardware>
+                <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+            </hardware>
+        </xacro:unless>
+
+        <!-- joint_tags -->
+        <joint name="shoulder_pan_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${2*PI}</param> <!-- min position -->
+                <param name="max">${2*PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position" > <!-- receives feedback from hardware -->
+                <!-- <param name="initial_value">${PI}</param> -->
+                 <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/> -->
+        </joint>
+
+        <joint name="shoulder_lift_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${2*PI}</param> <!-- min position -->
+                <param name="max">${2*PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">-${PI/2}</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/> -->
+        </joint>
+
+        <joint name="elbow_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${PI}</param> <!-- min position -->
+                <param name="max">${PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">${PI/2}</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/> -->
+        </joint>
+
+        <joint name="wrist_1_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${2*PI}</param> <!-- min position -->
+                <param name="max">${2*PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">-${PI/2}</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/> -->
+        </joint>
+
+        <joint name="wrist_2_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${2*PI}</param> <!-- min position -->
+                <param name="max">${2*PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">-${PI/2}</param>
+            </state_interface>   
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/>      -->
+        </joint>
+
+        <joint name="wrist_3_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">-${2*PI}</param> <!-- min position -->
+                <param name="max">${2*PI}</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+            <!-- <state_interface name="effort"/> -->
+        </joint>
+
+        <!-- gripper details -->
+
+        <!-- main gripper actuated joint -->
+        <joint name="robotiq_85_left_knuckle_joint">
+            <command_interface name="position"> <!-- sends commands to hardware -->
+                <param name="min">0.0</param> <!-- min position -->
+                <param name="max">0.8</param> <!-- max position -->
+            </command_interface>
+            <state_interface name="position"> <!-- receives feedback from hardware -->
+                <param name="initial_value">0.0</param>
+            </state_interface>
+            <state_interface name="velocity"/>
+        </joint>
+
+        <!-- gripper mimicking joints -->
+        <joint name="robotiq_85_right_knuckle_joint">
+            <param name="mimic">robotiq_85_left_knuckle_joint</param> <!-- mimic "robotiq_85_left_knuckle_joint" -->
+        </joint> 
+
+        <joint name="robotiq_85_left_inner_knuckle_joint">
+            <param name="mimic">robotiq_85_left_knuckle_joint</param> <!-- mimic "robotiq_85_left_knuckle_joint" -->
+            <param name="offset">0</param>
+        </joint> 
+
+        <joint name="robotiq_85_right_inner_knuckle_joint">
+            <param name="mimic">robotiq_85_left_knuckle_joint</param> <!-- mimic "robotiq_85_left_knuckle_joint" -->
+            <param name="offset">0</param>
+        </joint> 
+
+        <joint name="robotiq_85_left_finger_tip_joint">
+            <param name="mimic">robotiq_85_left_knuckle_joint</param> <!-- mimic "robotiq_85_left_knuckle_joint" -->
+            <param name="multiplier">-1</param>
+        </joint> 
+
+        <joint name="robotiq_85_right_finger_tip_joint">
+            <param name="mimic">robotiq_85_left_knuckle_joint</param> <!-- mimic "robotiq_85_left_knuckle_joint" -->
+            <param name="multiplier">-1</param>
+        </joint> 
+
+    </ros2_control>
+
+</robot>

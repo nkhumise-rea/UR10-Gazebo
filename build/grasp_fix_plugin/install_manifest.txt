@@ -1,0 +1,16 @@
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/lib/libgrasp_fix_plugin.so
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/ament_index/resource_index/package_run_dependencies/grasp_fix_plugin
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/ament_index/resource_index/parent_prefix_path/grasp_fix_plugin
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/environment/ament_prefix_path.sh
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/environment/ament_prefix_path.dsv
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/environment/path.sh
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/environment/path.dsv
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/local_setup.bash
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/local_setup.sh
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/local_setup.zsh
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/local_setup.dsv
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/package.dsv
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/ament_index/resource_index/packages/grasp_fix_plugin
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/cmake/grasp_fix_pluginConfig.cmake
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/cmake/grasp_fix_pluginConfig-version.cmake
+/home/rea/jazzy_glues_ws/install/grasp_fix_plugin/share/grasp_fix_plugin/package.xml

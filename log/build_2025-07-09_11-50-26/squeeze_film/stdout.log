@@ -1,0 +1,23 @@
+[ 50%] [32mBuilding CXX object CMakeFiles/squeeze_film.dir/src/squeeze_film_plugin.cc.o[0m
+[100%] [32m[1mLinking CXX shared library libsqueeze_film.so[0m
+[100%] Built target squeeze_film
+-- Install configuration: ""
+-- Installing: /home/rea/jazzy_glues_ws/install/squeeze_film/lib/libsqueeze_film.so
+-- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/squeeze_film/lib/libsqueeze_film.so" to ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/include
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/include/squeeze_film
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/package_run_dependencies/squeeze_film
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/parent_prefix_path/squeeze_film
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/ament_prefix_path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.bash
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.zsh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.dsv
+-- Installing: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/package.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/packages/squeeze_film
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/cmake/squeeze_filmConfig.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/cmake/squeeze_filmConfig-version.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/package.xml

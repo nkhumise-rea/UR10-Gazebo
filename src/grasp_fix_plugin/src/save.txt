@@ -1,0 +1,194 @@
+#include <gz/sim/System.hh>
+#include <gz/sim/Model.hh>
+#include <gz/sim/EntityComponentManager.hh>
+#include <gz/sim/components/Joint.hh>
+#include <gz/sim/components/JointType.hh>
+#include <gz/sim/components/Name.hh>
+#include <gz/sim/components/Pose.hh>
+#include <gz/sim/components/World.hh>
+#include <gz/sim/Util.hh>
+
+#include <gz/transport/Node.hh>
+#include <gz/msgs/contacts.pb.h>
+#include <sdf/Joint.hh>
+
+#include <map>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+namespace gz = gz;
+
+// #include <gz/sim/components/ParentEntity.hh>
+// #include <gz/sim/components/ChildEntity.hh>
+// #include <gz/sim/components/Model.hh>
+// #include <gz/sim/components/Link.hh>
+// #include <ignition/gazebo/System.hh>
+// #include <ignition/gazebo/components/Joint.hh>
+// #include <ignition/gazebo/components/JointType.hh>
+// #include <ignition/gazebo/components/Name.hh>
+// #include <ignition/gazebo/components/ParentEntity.hh>
+// #include <ignition/gazebo/components/ChildEntity.hh>
+// #include <ignition/gazebo/Model.hh>
+// #include <ignition/gazebo/components/World.hh>
+// #include <ignition/transport/Node.hh>
+// #include <ignition/msgs/contacts.pb.h>
+// namespace ig = ignition;
+// namespace gz = ignition::gazebo;
+// namespace ig = gz;
+
+class GraspFixPlugin : public gz::System,
+                       public gz::ISystemConfigure,
+                       public gz::ISystemPreUpdate
+{
+public:
+    void Configure(const gz::Entity &entity,
+                   const std::shared_ptr<const sdf::Element> &,
+                   gz::EntityComponentManager &ecm,
+                   gz::EventManager &) override
+    {
+        //check model entity
+        model = gz::Model(entity);
+        if(!model.Valid(ecm)){
+            std::cout << "[GraspFixPlugin] Invalid model entity." << std::endl;
+            return;
+        }
+
+        gripperLinkName = "robotiq_85_left_finger_tip_link";
+        contactThreshold = 4;
+        worldEntity = gz::worldEntity(ecm); 
+        
+        //Subscribe to physics contacts
+        node.Subscribe("/world/empty/physics/contacts", //established during contact
+                             &GraspFixPlugin::OnContacts, this);
+
+        std::cout << "[GraspFixPlugin] Plugin loaded on model [" 
+                  << model.Name(ecm) << "]" << std::endl;      
+    }
+
+    //Detects collisions between links
+    void OnContacts(const gz::msgs::Contacts &msg)
+    //Listns to contact events
+    {
+        for(int i=0; i<msg.contact_size(); ++i){ //iterate over each contact event
+            //assign variable to collision element names
+            //e.g. "robot::left_finger::left_finger_collision"
+            //col1 & col2 extract collision pairs
+            const std::string &col1 = msg.contact(i).collision1(); 
+            const std::string &col2 = msg.contact(i).collision2(); 
+
+            std::string object;
+            //check whether col1 or col2 is part of the gripper
+            if(col1.find(gripperLinkName) != std::string::npos){
+                //if col1 is gripper, the object in contact is col2
+                object = col2;
+            }else if(col2.find(gripperLinkName) != std::string::npos){
+                //if col2 is gripper, the object in contact is col1
+                object = col1;
+            }else{
+                continue;
+            }
+
+            // //my logic
+            // if(col1 == "robot::left_finger_tip_link" && col2 == "box::link"){
+            //     contactWithObject.insert("left");
+            // }else if(col1 == "robot::right_finger_tip_link" && col2 == "box::link"){
+            //     contactWithObject.insert("right");
+            // }
+
+            //counts how many frames object is touching gripper
+            contactCounts[object]++;
+            //if count = 10, then grip confidence is high
+            contactCounts[object] = std::min(contactCounts[object],10);
+            //add object to InContact set
+            currentlyInContact.insert(object);
+        }
+    }
+
+
+    void PreUpdate(const gz::UpdateInfo &, gz::EntityComponentManager &ecm) override
+    {
+        //iterate over object contacted by gripper
+        for(auto &[object, count] : contactCounts){
+            //check if object is eligible for grasping
+            // And not yet attached to gripper
+            if(count >= contactThreshold && !attachedObjects.count(object)){    
+                std::cout << "[GraspFixPlugin] Attaching object: " 
+                          << object << std::endl;
+                
+                //Lookup gripper link entity
+                auto gripperlink = gz::entitiesFromScopedName(
+                    model.Name(ecm)+"::"+gripperLinkName,ecm);
+
+                if(gripperLink.empty()){
+                    std::cerr << "[GraspFixPlugin] Gripper Link not found." << std::endl;
+                    continue;
+                }
+
+                //Lookup object entity
+                auto objectEntities = gz::entitiesFromScopedName(object,ecm);
+                if(objectEntities.empty()){
+                    std::cerr << "[GraspFixPlugin] Object entity not found:" 
+                              << object << std::endl;
+                    continue;
+                }
+
+                //Create fixed joint between gripper and object
+                CreateFixedJoint(ecm,gripperLink[0],objectEntities[0]);
+                //record that object is now attached to gripper
+                attachedObjects.insert(object);
+            }
+        }
+
+        //Reset contacts
+        for(auto &[obj,_] : contactCounts){
+            if(!currentlyInContact.count(obj)){
+                contactCounts[obj] = std::max(0,contactCounts[obj] - 1);
+            }
+        }
+        currentlyInContact.clear();
+    }
+
+
+private:
+    
+    //declare variables
+    std::string gripperLinkName;
+    gz::Model model;
+    gz::Entity worldEntity;
+    const int contactThreshold = 4;
+    int jointCounter = 0;
+
+    std::set<std::string>  contactWithObject;
+
+    std::map<std::string, int> contactCounts;
+    std::set<std::string> currentlyInContact;
+    std::set<std::string> attachedObjects;
+    gz::transport::Node node;
+
+    //Create_fixed_joint
+    void CreateFixedJoint(gz::EntityComponentManager &ecm, //entity_component_manager
+                          gz::Entity parent, //object_holder
+                          gz::Entity child) //object_link
+    {
+        sdf::Joint jointSDF; //initialize SDF_joint
+        jointSDF.SetName("grasp_joint"+std::to_string(jointCounter++)); //joint_name
+        jointSDF.SetType(sdf::JointType::FIXED); //joint_type
+        jointSDF.SetParentName(gz::scopedName(parent,ecm)); //robot::gripper_link
+        jointSDF.SetChildName(gz::scopedName(child,ecm)); //box::link
+        jointSDF.SetPoseRelativeTo(jointSDF.ChildName()); //set_joint_pose relative to child_link_frame
+
+        gz::Model worldModel(worldEntity);
+        worldModel.CreateJoint(ecm,jointSDF); //allocates_joint_entity
+    }
+
+};
+
+//Register plugin
+GZ_ADD_PLUGIN(
+    GraspFixPlugin,
+    gz::System,
+    gz::ISystemConfigure,
+    gz::ISystemPreUpdate)
+
+// GZ_ADD_PLUGIN_ALIAS(GraspFixPlugin, "grasp_fix_plugin")

@@ -1,0 +1,1 @@
+ros2launch;robot_state_publisher;xacro;controller_manager;rviz2;joint_trajectory_controller;joint_state_broadcaster;ament_lint_auto;ament_lint_common

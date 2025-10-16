@@ -1,0 +1,102 @@
+-- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Found rclcpp: 28.1.9 (/opt/ros/jazzy/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+-- Found rosidl_generator_cpp: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 7.3.2 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 8.4.2 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Found rclcpp_action: 28.1.9 (/opt/ros/jazzy/share/rclcpp_action/cmake)
+-- Found moveit_core: 2.12.3 (/opt/ros/jazzy/share/moveit_core/cmake)
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: chrono date_time filesystem iostreams program_options regex serialization system thread 
+-- Found parameter_traits: 0.4.0 (/opt/ros/jazzy/share/parameter_traits/cmake)
+-- Found rclcpp_lifecycle: 28.1.9 (/opt/ros/jazzy/share/rclcpp_lifecycle/cmake)
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: filesystem 
+-- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+-- Found moveit_ros_planning: 2.12.3 (/opt/ros/jazzy/share/moveit_ros_planning/cmake)
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: system filesystem date_time program_options thread chrono 
+-- Found moveit_ros_planning_interface: 2.12.3 (/opt/ros/jazzy/share/moveit_ros_planning_interface/cmake)
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: date_time filesystem program_options system thread 
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: thread system filesystem regex date_time program_options 
+-- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0") found components: system filesystem date_time program_options thread 
+-- Found interactive_markers: 2.5.4 (/opt/ros/jazzy/share/interactive_markers/cmake)
+-- Found control_msgs: 5.4.0 (/opt/ros/jazzy/share/control_msgs/cmake)
+-- Found grasping_msgs: 0.5.0 (/opt/ros/jazzy/share/grasping_msgs/cmake)
+-- Looking for gz-transport14 -- found version 14.1.0
+-- Searching for dependencies of gz-transport14
+-- Config-file not installed for ZeroMQ -- checking for pkg-config
+-- Checking for module 'libzmq >= 4'
+--   Found libzmq, version 4.3.5
+-- Checking for module 'uuid'
+--   Found uuid, version 2.39.3
+-- Looking for gz-utils3 -- found version 3.1.1
+-- Searching for dependencies of gz-utils3
+-- Searching for <gz-utils3> component [cli]
+-- Looking for gz-utils3-cli -- found version 3.1.1
+-- Searching for dependencies of gz-utils3-cli
+-- Looking for gz-msgs11 -- found version 11.1.0
+-- Searching for dependencies of gz-msgs11
+-- Looking for gz-utils3 -- found version 3.1.1
+-- Looking for gz-math8 -- found version 8.2.0
+-- Searching for dependencies of gz-math8
+-- Looking for gz-utils3 -- found version 3.1.1
+-- Checking for module 'tinyxml2'
+--   Found tinyxml2, version 10.0.0
+-- Configuring done (1.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/rea/jazzy_glues_ws/build/my_moveit_scripts
+[ 31%] Built target joint_space_trajectory
+[ 31%] [32mBuilding CXX object CMakeFiles/pick_n_place_trajectory.dir/src/pick_n_place_trajectory.cpp.o[0m
+[ 31%] Built target kinematics_plugin_trajectory
+[ 31%] Built target draw_x_cartesian_trajectory
+[ 40%] Built target double_motion_trajectory
+[ 50%] Built target approach_retreat_trajectory
+[ 63%] Built target moveit_follow_target
+[ 68%] Built target cartesian_trajectory
+[ 77%] Built target perception_pick_n_place
+[ 86%] Built target gripper_control
+[ 95%] Built target goal_pose_trajectory
+[100%] [32m[1mLinking CXX executable pick_n_place_trajectory[0m
+[100%] Built target pick_n_place_trajectory
+-- Install configuration: ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/joint_space_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/goal_pose_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/double_motion_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/gripper_control
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/approach_retreat_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/draw_x_cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/kinematics_plugin_trajectory
+-- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/pick_n_place_trajectory
+-- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/pick_n_place_trajectory" to ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/moveit_follow_target
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/kinematics_plugin_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/gripper_control.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/pick_n_place_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/ready_to_move.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/draw_x_cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/perception_pick_n_place.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/joint_space_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/goal_pose_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/moveit_follow_target.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/double_motion_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/approach_retreat_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/package_run_dependencies/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/parent_prefix_path/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.bash
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.zsh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.dsv
+-- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/packages/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig-version.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.xml

@@ -1,0 +1,11 @@
+source;share/squeeze_film/hook/cmake_prefix_path.ps1
+source;share/squeeze_film/hook/cmake_prefix_path.dsv
+source;share/squeeze_film/hook/cmake_prefix_path.sh
+source;share/squeeze_film/hook/ld_library_path_lib.ps1
+source;share/squeeze_film/hook/ld_library_path_lib.dsv
+source;share/squeeze_film/hook/ld_library_path_lib.sh
+source;share/squeeze_film/local_setup.bash
+source;share/squeeze_film/local_setup.dsv
+source;share/squeeze_film/local_setup.ps1
+source;share/squeeze_film/local_setup.sh
+source;share/squeeze_film/local_setup.zsh

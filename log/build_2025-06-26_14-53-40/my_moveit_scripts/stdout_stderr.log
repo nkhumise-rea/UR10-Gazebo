@@ -1,0 +1,70 @@
+[ 18%] Built target goal_pose_trajectory
+[ 18%] Built target kinematics_plugin_trajectory
+[ 27%] Built target gripper_control
+[ 45%] Built target joint_space_trajectory
+[ 45%] Built target draw_x_cartesian_trajectory
+[ 54%] Built target approach_retreat_trajectory
+[ 63%] Built target double_motion_trajectory
+[ 68%] [32mBuilding CXX object CMakeFiles/perception_pick_n_place.dir/src/perception_pick_n_place.cpp.o[0m
+[ 77%] Built target pick_n_place_trajectory
+[ 86%] Built target moveit_follow_target
+[ 95%] Built target cartesian_trajectory
+[01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:[m[K In member function ‘[01m[Kvoid PerceptionPickNPlace::[01;32m[Kplan_trajectory_cartesian[m[K()[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:474:67:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble moveit::planning_interface::MoveGroupInterface::[01;32m[KcomputeCartesianPath[m[K(const std::vector<geometry_msgs::msg::Pose_<std::allocator<void> > >&, double, double, moveit_msgs::msg::RobotTrajectory&, bool, moveit_msgs::msg::MoveItErrorCodes*)[m[K’ is deprecated: Drop jump_threshold [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+  474 |     plan_fraction_robot_ = [01;35m[Kmove_group_robot_->computeCartesianPath([m[K
+      |                            [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+  475 | [01;35m[K                            cartesian_waypoints_,[m[K
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~[m[K                  
+  476 | [01;35m[K                            end_effector_step_,[m[K
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~[m[K                    
+  477 | [01;35m[K                            jump_threshold_,[m[K
+      |                             [01;35m[K~~~~~~~~~~~~~~~~[m[K                       
+  478 | [01;35m[K                            cartesian_trajectory_plan_)[m[K;
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K            
+In file included from [01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:1[m[K:
+[01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/move_group_interface/move_group_interface.hpp:765:3:[m[K [01;36m[Knote: [m[Kdeclared here
+  765 |   [01;36m[KcomputeCartesianPath[m[K(const std::vector<geometry_msgs::msg::Pose>& waypoints, double eef_step,
+      |   [01;36m[K^~~~~~~~~~~~~~~~~~~~[m[K
+[100%] [32m[1mLinking CXX executable perception_pick_n_place[0m
+[100%] Built target perception_pick_n_place
+-- Install configuration: ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/joint_space_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/goal_pose_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/double_motion_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/gripper_control
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/approach_retreat_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/draw_x_cartesian_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/kinematics_plugin_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/pick_n_place_trajectory
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/moveit_follow_target
+-- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place
+-- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place" to ""
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/kinematics_plugin_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/gripper_control.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/pick_n_place_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/ready_to_move.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/draw_x_cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/perception_pick_n_place.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/joint_space_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/goal_pose_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/moveit_follow_target.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/double_motion_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/approach_retreat_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/cartesian_trajectory.launch.py
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/package_run_dependencies/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/parent_prefix_path/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.bash
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.sh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.zsh
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.dsv
+-- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.dsv
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/packages/my_moveit_scripts
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig-version.cmake
+-- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.xml

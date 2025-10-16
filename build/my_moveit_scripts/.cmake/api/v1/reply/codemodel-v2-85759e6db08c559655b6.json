@@ -1,0 +1,169 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-f613d87cf8f1851b70af.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.22.1"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "my_moveit_scripts",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "approach_retreat_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-approach_retreat_trajectory-5973cc725f478fa6e2f5.json",
+					"name" : "approach_retreat_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cartesian_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cartesian_trajectory-92527be1ec752ad854f0.json",
+					"name" : "cartesian_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "double_motion_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-double_motion_trajectory-8f87034cc0f96d2e5e67.json",
+					"name" : "double_motion_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "draw_x_cartesian_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-draw_x_cartesian_trajectory-b6627c637c83519c4a1f.json",
+					"name" : "draw_x_cartesian_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "goal_pose_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-goal_pose_trajectory-47b825449dcb8e283ac4.json",
+					"name" : "goal_pose_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "gripper_control::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-gripper_control-a1c2627b7b3e6c5c8396.json",
+					"name" : "gripper_control",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "joint_space_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-joint_space_trajectory-bc7c4c255eff9fb2ce66.json",
+					"name" : "joint_space_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "kinematics_plugin_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-kinematics_plugin_trajectory-ded647e3c077d3dc8bae.json",
+					"name" : "kinematics_plugin_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "moveit_follow_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-moveit_follow_target-dfaf70a7635d57fd043b.json",
+					"name" : "moveit_follow_target",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "my_moveit_scripts_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-my_moveit_scripts_uninstall-1230bb39435be3817ecb.json",
+					"name" : "my_moveit_scripts_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "perception_pick_n_place::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-perception_pick_n_place-f131b4bf9af6d1f9097f.json",
+					"name" : "perception_pick_n_place",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pick_n_place_trajectory::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pick_n_place_trajectory-92751463d9e8a82687d8.json",
+					"name" : "pick_n_place_trajectory",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-7e64a0e2e41be7f32afb.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/rea/jazzy_glues_ws/build/my_moveit_scripts",
+		"source" : "/home/rea/jazzy_glues_ws/src/my_moveit_scripts"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

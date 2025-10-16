@@ -1,0 +1,49 @@
+controller_manager: #node_name
+  ros__parameters: #parameters_to_config
+    update_rate: 50 #frequency
+
+    robot_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      ## type: forward_command_controller/ForwardCommandController #testing (with interface_name in gripper)
+
+    joint_state_broadcaster_glue:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+#configure
+robot_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+    
+    open_loop_control: true
+    allow_integration_in_goal_trajectories: true 
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - robotiq_85_left_knuckle_joint
+
+    # interface_name: position #testing (with forward_command_controller/ForwardCommandController)
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+
+    open_loop_control: true
+    allow_integration_in_goal_trajectories: true

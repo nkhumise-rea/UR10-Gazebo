@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: gluebot_description
+    relative_path: urdf/ur_robot_gripper.xacro
+  srdf:
+    relative_path: config/robot.srdf
+  package_settings:
+    author_name: Rea Nkhumise
+    author_email: rabs.mike@yahoo.com
+    generated_timestamp: 1748947252
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

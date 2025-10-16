@@ -1,0 +1,227 @@
+[0.015s] Invoking command in '/home/rea/jazzy_glues_ws/build/simple_grasping': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rea/jazzy_glues_ws/src/simple_grasping -DCMAKE_INSTALL_PREFIX=/home/rea/jazzy_glues_ws/install/simple_grasping
+[0.059s] -- The C compiler identification is GNU 13.3.0
+[0.103s] -- The CXX compiler identification is GNU 13.3.0
+[0.111s] -- Detecting C compiler ABI info
+[0.169s] -- Detecting C compiler ABI info - done
+[0.175s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.175s] -- Detecting C compile features
+[0.175s] -- Detecting C compile features - done
+[0.181s] -- Detecting CXX compiler ABI info
+[0.257s] -- Detecting CXX compiler ABI info - done
+[0.262s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.262s] -- Detecting CXX compile features
+[0.262s] -- Detecting CXX compile features - done
+[0.288s] -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found suitable version "1.83.0", minimum required is "1.65.0") found components: system filesystem iostreams serialization 
+[0.289s] [33mCMake Warning (dev) at /usr/lib/x86_64-linux-gnu/cmake/pcl/Modules/FindFLANN.cmake:45 (find_package):
+[0.289s]   Policy CMP0144 is not set: find_package uses upper-case <PACKAGENAME>_ROOT
+[0.289s]   variables.  Run "cmake --help-policy CMP0144" for policy details.  Use the
+[0.289s]   cmake_policy command to set the policy and suppress this warning.
+[0.289s] 
+[0.289s]   CMake variable FLANN_ROOT is set to:
+[0.289s] 
+[0.289s]     /usr
+[0.289s] 
+[0.289s]   For compatibility, find_package is ignoring the variable, but code in a
+[0.289s]   .cmake module might still use it.
+[0.289s] Call Stack (most recent call first):
+[0.289s]   /usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:261 (find_package)
+[0.289s]   /usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:306 (find_flann)
+[0.290s]   /usr/lib/x86_64-linux-gnu/cmake/pcl/PCLConfig.cmake:570 (find_external_library)
+[0.290s]   CMakeLists.txt:5 (find_package)
+[0.290s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[0.290s] [0m
+[0.290s] -- Found flann version 1.9.2
+[0.498s] -- Found OpenMP_CXX: -fopenmp (found version "4.5") 
+[0.498s] -- Found OpenMP: TRUE (found version "4.5") found components: CXX 
+[0.519s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.583s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.584s] -- Found Threads: TRUE  
+[0.586s] -- Found GLEW: /usr/lib/x86_64-linux-gnu/libGLEW.so  
+[0.596s] -- Found OpenGL: /usr/lib/x86_64-linux-gnu/libOpenGL.so  found components: OpenGL GLX 
+[0.715s] -- Found MPI_C: /usr/lib/x86_64-linux-gnu/libmpi.so (found version "3.1") 
+[0.715s] -- Found MPI: TRUE (found version "3.1") found components: C 
+[0.718s] -- Found JsonCpp: /usr/lib/x86_64-linux-gnu/libjsoncpp.so (found suitable version "1.9.5", minimum required is "0.7.0") 
+[0.734s] -- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")  
+[0.747s] -- Found PNG: /usr/lib/x86_64-linux-gnu/libpng.so (found version "1.6.43") 
+[0.755s] -- Found Eigen3: /usr/include/eigen3 (found version "3.4.0") 
+[0.851s] -- Found X11: /usr/include   
+[0.851s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so
+[0.923s] -- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so;/usr/lib/x86_64-linux-gnu/libXext.so - found
+[0.923s] -- Looking for gethostbyname
+[0.988s] -- Looking for gethostbyname - found
+[0.988s] -- Looking for connect
+[1.045s] -- Looking for connect - found
+[1.045s] -- Looking for remove
+[1.105s] -- Looking for remove - found
+[1.105s] -- Looking for shmat
+[1.173s] -- Looking for shmat - found
+[1.173s] -- Looking for IceConnectionNumber in ICE
+[1.230s] -- Looking for IceConnectionNumber in ICE - found
+[1.318s] -- Found EXPAT: /usr/lib/x86_64-linux-gnu/libexpat.so (found version "2.6.1") 
+[1.319s] -- Found double-conversion: /usr/lib/x86_64-linux-gnu/libdouble-conversion.so  
+[1.321s] -- Found LZ4: /usr/lib/x86_64-linux-gnu/liblz4.so (found version "1.9.4") 
+[1.322s] -- Found LZMA: /usr/lib/x86_64-linux-gnu/liblzma.so (found version "5.4.5") 
+[1.330s] -- Found JPEG: /usr/lib/x86_64-linux-gnu/libjpeg.so (found version "80") 
+[1.341s] -- Found TIFF: /usr/lib/x86_64-linux-gnu/libtiff.so (found version "4.5.1")  
+[1.343s] -- Found Freetype: /usr/lib/x86_64-linux-gnu/libfreetype.so (found version "2.13.2") 
+[1.346s] -- Found utf8cpp: /usr/include/utf8cpp  
+[1.401s] -- Checking for module 'libusb-1.0'
+[1.414s] --   Found libusb-1.0, version 1.0.27
+[1.438s] -- Found libusb: /usr/lib/x86_64-linux-gnu/libusb-1.0.so  
+[1.438s] -- Found OpenNI: /usr/lib/libOpenNI.so;libusb::libusb (found version "1.5.4.0") 
+[1.438s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[1.480s] -- Found OpenNI2: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb (found version "2.2.0.33") 
+[1.480s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[1.482s] -- Could NOT find Pcap (missing: PCAP_LIBRARIES PCAP_INCLUDE_DIRS) 
+[1.482s] [0m** WARNING ** io features related to pcap will be disabled[0m
+[1.776s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[1.782s] -- OpenNI2 found (version: 2.2.0.33, include: /usr/include/openni2, lib: /usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb)
+[2.273s] -- Found Qhull version 8.0.2
+[2.582s] -- OpenNI found (version: 1.5.4.0, include: /usr/include/ni, lib: /usr/lib/libOpenNI.so;libusb::libusb)
+[2.847s] -- looking for PCL_COMMON
+[2.848s] -- Found PCL_COMMON: /usr/lib/x86_64-linux-gnu/libpcl_common.so  
+[2.848s] -- looking for PCL_KDTREE
+[2.849s] -- Found PCL_KDTREE: /usr/lib/x86_64-linux-gnu/libpcl_kdtree.so  
+[2.849s] -- looking for PCL_OCTREE
+[2.850s] -- Found PCL_OCTREE: /usr/lib/x86_64-linux-gnu/libpcl_octree.so  
+[2.850s] -- looking for PCL_SEARCH
+[2.850s] -- Found PCL_SEARCH: /usr/lib/x86_64-linux-gnu/libpcl_search.so  
+[2.850s] -- looking for PCL_SAMPLE_CONSENSUS
+[2.851s] -- Found PCL_SAMPLE_CONSENSUS: /usr/lib/x86_64-linux-gnu/libpcl_sample_consensus.so  
+[2.851s] -- looking for PCL_FILTERS
+[2.852s] -- Found PCL_FILTERS: /usr/lib/x86_64-linux-gnu/libpcl_filters.so  
+[2.852s] -- looking for PCL_2D
+[2.852s] -- Found PCL_2D: /usr/include/pcl-1.14  
+[2.852s] -- looking for PCL_GEOMETRY
+[2.852s] -- Found PCL_GEOMETRY: /usr/include/pcl-1.14  
+[2.852s] -- looking for PCL_IO
+[2.853s] -- Found PCL_IO: /usr/lib/x86_64-linux-gnu/libpcl_io.so  
+[2.853s] -- looking for PCL_FEATURES
+[2.854s] -- Found PCL_FEATURES: /usr/lib/x86_64-linux-gnu/libpcl_features.so  
+[2.854s] -- looking for PCL_ML
+[2.854s] -- Found PCL_ML: /usr/lib/x86_64-linux-gnu/libpcl_ml.so  
+[2.854s] -- looking for PCL_SEGMENTATION
+[2.855s] -- Found PCL_SEGMENTATION: /usr/lib/x86_64-linux-gnu/libpcl_segmentation.so  
+[2.855s] -- looking for PCL_VISUALIZATION
+[2.856s] -- Found PCL_VISUALIZATION: /usr/lib/x86_64-linux-gnu/libpcl_visualization.so  
+[2.856s] -- looking for PCL_SURFACE
+[2.856s] -- Found PCL_SURFACE: /usr/lib/x86_64-linux-gnu/libpcl_surface.so  
+[2.857s] -- looking for PCL_REGISTRATION
+[2.857s] -- Found PCL_REGISTRATION: /usr/lib/x86_64-linux-gnu/libpcl_registration.so  
+[2.857s] -- looking for PCL_KEYPOINTS
+[2.858s] -- Found PCL_KEYPOINTS: /usr/lib/x86_64-linux-gnu/libpcl_keypoints.so  
+[2.858s] -- looking for PCL_TRACKING
+[2.859s] -- Found PCL_TRACKING: /usr/lib/x86_64-linux-gnu/libpcl_tracking.so  
+[2.859s] -- looking for PCL_RECOGNITION
+[2.859s] -- Found PCL_RECOGNITION: /usr/lib/x86_64-linux-gnu/libpcl_recognition.so  
+[2.859s] -- looking for PCL_STEREO
+[2.860s] -- Found PCL_STEREO: /usr/lib/x86_64-linux-gnu/libpcl_stereo.so  
+[2.860s] -- looking for PCL_APPS
+[2.861s] -- Found PCL_APPS: /usr/lib/x86_64-linux-gnu/libpcl_apps.so  
+[2.861s] -- looking for PCL_IN_HAND_SCANNER
+[2.861s] -- Found PCL_IN_HAND_SCANNER: /usr/include/pcl-1.14  
+[2.861s] -- looking for PCL_MODELER
+[2.862s] -- Found PCL_MODELER: /usr/include/pcl-1.14  
+[2.862s] -- looking for PCL_POINT_CLOUD_EDITOR
+[2.862s] -- Found PCL_POINT_CLOUD_EDITOR: /usr/include/pcl-1.14  
+[2.862s] -- looking for PCL_OUTOFCORE
+[2.863s] -- Found PCL_OUTOFCORE: /usr/lib/x86_64-linux-gnu/libpcl_outofcore.so  
+[2.863s] -- looking for PCL_PEOPLE
+[2.863s] -- Found PCL_PEOPLE: /usr/lib/x86_64-linux-gnu/libpcl_people.so  
+[2.864s] -- Found PCL: pcl_common;pcl_kdtree;pcl_octree;pcl_search;pcl_sample_consensus;pcl_filters;pcl_io;pcl_features;pcl_ml;pcl_segmentation;pcl_visualization;pcl_surface;pcl_registration;pcl_keypoints;pcl_tracking;pcl_recognition;pcl_stereo;pcl_apps;pcl_outofcore;pcl_people;Boost::system;Boost::filesystem;Boost::iostreams;Boost::serialization;/usr/lib/libOpenNI.so;libusb::libusb;/usr/lib/x86_64-linux-gnu/libOpenNI2.so;libusb::libusb;VTK::ChartsCore;VTK::CommonColor;VTK::CommonComputationalGeometry;VTK::CommonCore;VTK::CommonDataModel;VTK::CommonExecutionModel;VTK::CommonMath;VTK::CommonMisc;VTK::CommonTransforms;VTK::FiltersCore;VTK::FiltersExtraction;VTK::FiltersGeneral;VTK::FiltersGeometry;VTK::FiltersModeling;VTK::FiltersSources;VTK::ImagingCore;VTK::ImagingSources;VTK::InteractionImage;VTK::InteractionStyle;VTK::InteractionWidgets;VTK::IOCore;VTK::IOGeometry;VTK::IOImage;VTK::IOLegacy;VTK::IOPLY;VTK::RenderingAnnotation;VTK::RenderingCore;VTK::RenderingContext2D;VTK::RenderingLOD;VTK::RenderingFreeType;VTK::ViewsCore;VTK::ViewsContext2D;VTK::RenderingOpenGL2;VTK::RenderingContextOpenGL2;VTK::GUISupportQt;FLANN::FLANN;QHULL::QHULL  
+[2.866s] -- Found ament_cmake: 2.5.4 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[2.968s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[3.047s] -- Found geometry_msgs: 5.3.6 (/opt/ros/jazzy/share/geometry_msgs/cmake)
+[3.075s] -- Found rosidl_generator_c: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[3.085s] -- Found rosidl_generator_cpp: 4.6.5 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[3.098s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[3.111s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[3.143s] -- Found grasping_msgs: 0.5.0 (/opt/ros/jazzy/share/grasping_msgs/cmake)
+[3.334s] -- Found pcl_conversions: 2.6.2 (/opt/ros/jazzy/share/pcl_conversions/cmake)
+[3.374s] -- Found rmw_implementation_cmake: 7.3.2 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[3.376s] -- Found rmw_fastrtps_cpp: 8.4.2 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[3.459s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[3.482s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[3.511s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[3.662s] -- Found pcl_ros: 2.6.2 (/opt/ros/jazzy/share/pcl_ros/cmake)
+[3.847s] -- Found eigen3_cmake_module: 0.3.0 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+[3.848s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[3.848s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[3.859s] -- Found visualization_msgs: 5.3.6 (/opt/ros/jazzy/share/visualization_msgs/cmake)
+[3.970s] -- Found ament_cmake_gtest: 2.5.4 (/opt/ros/jazzy/share/ament_cmake_gtest/cmake)
+[3.975s] -- Found gtest sources under '/opt/ros/jazzy/src/gtest_vendor': C++ tests using 'Google Test' will be built
+[4.005s] -- Found ament_cmake_cpplint: 0.17.2 (/opt/ros/jazzy/share/ament_cmake_cpplint/cmake)
+[4.073s] -- Configuring done (4.1s)
+[4.287s] -- Generating done (0.2s)
+[4.312s] -- Build files have been written to: /home/rea/jazzy_glues_ws/build/simple_grasping
+[4.344s] Invoked command in '/home/rea/jazzy_glues_ws/build/simple_grasping' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/rea/jazzy_glues_ws/src/simple_grasping -DCMAKE_INSTALL_PREFIX=/home/rea/jazzy_glues_ws/install/simple_grasping
+[4.346s] Invoking command in '/home/rea/jazzy_glues_ws/build/simple_grasping': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/simple_grasping -- -j24 -l24
+[4.395s] [  5%] [32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o[0m
+[4.395s] [ 21%] [32mBuilding CXX object CMakeFiles/basic_grasping_perception_node.dir/rclcpp_components/node_main_basic_grasping_perception_node.cpp.o[0m
+[4.395s] [ 21%] [32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o[0m
+[4.395s] [ 31%] [32mBuilding CXX object CMakeFiles/simple_grasping.dir/src/cloud_tools.cpp.o[0m
+[4.396s] [ 31%] [32mBuilding CXX object CMakeFiles/simple_grasping.dir/src/object_support_segmentation.cpp.o[0m
+[4.396s] [ 31%] [32mBuilding CXX object CMakeFiles/simple_grasping.dir/src/shape_extraction.cpp.o[0m
+[4.396s] [ 36%] [32mBuilding CXX object CMakeFiles/grasp_planner_node.dir/rclcpp_components/node_main_grasp_planner_node.cpp.o[0m
+[4.396s] [ 42%] [32mBuilding CXX object CMakeFiles/simple_grasping.dir/src/shape_grasp_planner.cpp.o[0m
+[5.165s] [ 47%] [32m[1mLinking CXX static library libgtest_main.a[0m
+[5.199s] [ 47%] Built target gtest_main
+[7.006s] [ 52%] [32m[1mLinking CXX executable grasp_planner_node[0m
+[7.089s] [ 52%] Built target grasp_planner_node
+[7.124s] [ 57%] [32m[1mLinking CXX executable basic_grasping_perception_node[0m
+[7.200s] [ 57%] Built target basic_grasping_perception_node
+[7.240s] [ 63%] [32m[1mLinking CXX static library libgtest.a[0m
+[7.291s] [ 63%] Built target gtest
+[11.280s] [ 68%] [32m[1mLinking CXX shared library libsimple_grasping.so[0m
+[12.324s] [ 68%] Built target simple_grasping
+[12.343s] [ 73%] [32mBuilding CXX object CMakeFiles/simple_grasping_test_shape_extraction.dir/test/test_shape_extraction.cpp.o[0m
+[12.344s] [ 78%] [32mBuilding CXX object CMakeFiles/grasp_planner.dir/src/grasp_planner_node.cpp.o[0m
+[12.346s] [ 84%] [32mBuilding CXX object CMakeFiles/basic_grasping_perception.dir/src/basic_grasping_perception.cpp.o[0m
+[13.993s] [ 89%] [32m[1mLinking CXX executable simple_grasping_test_shape_extraction[0m
+[14.623s] [ 89%] Built target simple_grasping_test_shape_extraction
+[14.694s] [ 94%] [32m[1mLinking CXX shared library libgrasp_planner.so[0m
+[15.170s] [ 94%] Built target grasp_planner
+[19.420s] [100%] [32m[1mLinking CXX shared library libbasic_grasping_perception.so[0m
+[20.531s] [100%] Built target basic_grasping_perception
+[20.539s] Invoked command in '/home/rea/jazzy_glues_ws/build/simple_grasping' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/simple_grasping -- -j24 -l24
+[20.539s] Invoking command in '/home/rea/jazzy_glues_ws/build/simple_grasping': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/simple_grasping
+[20.546s] -- Install configuration: ""
+[20.546s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/simple_grasping/basic_grasping_perception_node
+[20.546s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/simple_grasping/lib/simple_grasping/basic_grasping_perception_node" to ""
+[20.546s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/simple_grasping/grasp_planner_node
+[20.547s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/simple_grasping/lib/simple_grasping/grasp_planner_node" to ""
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include/simple_grasping
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include/simple_grasping/cloud_tools.h
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include/simple_grasping/object_support_segmentation.h
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include/simple_grasping/shape_grasp_planner.h
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/include/simple_grasping/shape_extraction.h
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/simple_grasping/do_perception.py
+[20.547s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/libsimple_grasping.so
+[20.549s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/simple_grasping/lib/libsimple_grasping.so" to ""
+[20.549s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/libbasic_grasping_perception.so
+[20.552s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/simple_grasping/lib/libbasic_grasping_perception.so" to ""
+[20.552s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/lib/libgrasp_planner.so
+[20.553s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/simple_grasping/lib/libgrasp_planner.so" to ""
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/library_path.sh
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/library_path.dsv
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/ament_index/resource_index/package_run_dependencies/simple_grasping
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/ament_index/resource_index/parent_prefix_path/simple_grasping
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/ament_prefix_path.sh
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/ament_prefix_path.dsv
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/path.sh
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/environment/path.dsv
+[20.553s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/local_setup.bash
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/local_setup.sh
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/local_setup.zsh
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/local_setup.dsv
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/package.dsv
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/ament_index/resource_index/packages/simple_grasping
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/ament_index/resource_index/rclcpp_components/simple_grasping
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/cmake/ament_cmake_export_include_directories-extras.cmake
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/cmake/ament_cmake_export_libraries-extras.cmake
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/cmake/ament_cmake_export_dependencies-extras.cmake
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/cmake/simple_graspingConfig.cmake
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/cmake/simple_graspingConfig-version.cmake
+[20.554s] -- Installing: /home/rea/jazzy_glues_ws/install/simple_grasping/share/simple_grasping/package.xml
+[20.555s] Invoked command in '/home/rea/jazzy_glues_ws/build/simple_grasping' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/simple_grasping

@@ -1,0 +1,38 @@
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KConfigure[m[K(const gz::sim::v8::Entity&, const std::shared_ptr<const sdf::v14::Element>&, gz::sim::v8::EntityComponentManager&, gz::sim::v8::EventManager&)[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:111:10:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[KcylinderComponent[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-variable-Wunused-variable]8;;[m[K]
+  111 |     auto [01;35m[KcylinderComponent[m[K = _ecm.Component<gz::sim::components::Geometry>(visualEntity);
+      |          [01;35m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:49:72:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_sdf[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+   49 |                             [01;35m[Kconst std::shared_ptr<const sdf::Element> &_sdf[m[K,
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:51:52:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_eventMgr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+   51 |                             [01;35m[Kgz::sim::EventManager &_eventMgr[m[K)
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KPreUpdate[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:131:56:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  131 | void SqueezeFilm::PreUpdate([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:132:62:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  132 |                             [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+      |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KUpdate[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:159:53:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  159 | void SqueezeFilm::Update([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+      |                          [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:160:59:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  160 |                          [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+      |                          [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KPostUpdate[m[K(const gz::sim::v8::UpdateInfo&, const gz::sim::v8::EntityComponentManager&)[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:166:57:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  166 | void SqueezeFilm::PostUpdate([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+      |                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:167:69:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  167 |                              [01;35m[Kconst gz::sim::EntityComponentManager &_ecm[m[K)
+      |                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KReset[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:173:52:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  173 | void SqueezeFilm::Reset([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+      |                         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:174:58:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+  174 |                         [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+      |                         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K

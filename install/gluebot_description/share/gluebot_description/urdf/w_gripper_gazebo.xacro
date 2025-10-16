@@ -1,0 +1,164 @@
+<?xml version="1.0"?>
+<robot name="robotiq_85_gripper" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- Add friction to right gripper -->
+    <gazebo reference="robotiq_85_right_finger_tip_link">
+        <collision name="right_finger_grip">
+        <surface>
+            <friction>
+            <torsional>
+                <coefficient>10.0</coefficient>
+                <use_patch_radius>true</use_patch_radius>
+                <patch_radius>0.05</patch_radius>
+            </torsional>
+            <bullet>
+                <friction>10.0</friction>
+                <friction2>10.0</friction2>
+            </bullet>
+            </friction>
+            <contact>
+            <poissons_ratio>0.5</poissons_ratio>
+            <elastic_modulus>1e8</elastic_modulus>
+            </contact>
+        </surface>
+        </collision>
+        <mu1>10</mu1>
+        <mu2>10</mu2>
+        <maxVel>1</maxVel>
+        <kp>1000000.0</kp>
+        <kd>100.0</kd> 
+        <fdir1>0 0 1</fdir1>
+        <minDepth>0.0</minDepth>
+        <maxContacts>100</maxContacts>
+        <material>Gazebo/RedBright</material>
+    </gazebo>
+
+    <!-- Add friction to left gripper -->
+    <gazebo reference="robotiq_85_left_finger_tip_link">
+        <collision name="left_finger_grip">
+        <surface>
+            <friction>
+            <torsional>
+                <coefficient>10.0</coefficient>
+                <use_patch_radius>true</use_patch_radius>
+                <patch_radius>0.05</patch_radius>
+            </torsional>
+            <bullet>
+                <friction>10.0</friction>
+                <friction2>10.0</friction2>
+            </bullet>
+            </friction>
+            <contact>
+            <poissons_ratio>0.5</poissons_ratio>
+            <elastic_modulus>1e8</elastic_modulus>
+            </contact>
+        </surface>
+        </collision>
+        <mu1>10</mu1>
+        <mu2>10</mu2>
+        <maxVel>1</maxVel>
+        <kp>1000000.0</kp>
+        <kd>100.0</kd> 
+        <fdir1>0 0 1</fdir1>
+        <minDepth>0.0</minDepth>
+        <maxContacts>100</maxContacts>
+        <material>Gazebo/RedBright</material>
+    </gazebo>
+
+    <!-- contact_sensor -->
+     <!-- <gazebo reference="robotiq_85_left_finger_tip_link">
+        <sensor name="finger_tip_contact_sensor" type="contact">
+            <contact>
+                <collision>robotiq_85_left_finger_tip_link_collision</collision>
+                <topic>/world/empty/leftFinger/contact</topic>
+            </contact>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        </sensor>
+     </gazebo>
+
+     <gazebo reference="robotiq_85_right_finger_tip_link">
+        <sensor name="finger_tip_contact_sensor" type="contact">
+            <contact>
+                <collision>robotiq_85_right_finger_tip_link_collision</collision>
+                <topic>/world/empty/rightFinger/contact</topic>
+            </contact>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        </sensor>
+     </gazebo> -->
+
+     <!-- adding contact_sensor -->
+     <!-- <gazebo>
+        <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+     </gazebo> -->
+
+    <!-- publish message when finger_tip_touches pick_object -->
+    <!-- <plugin filename="gz-sim-touchplugin-system" name="gz::sim::systems::TouchPlugin">
+        <target>pick_object</target>
+        <namespace>pick_object_test</namespace>
+        <time>0.001</time>
+        <enabled>true</enabled>
+    </plugin> -->
+
+    <!-- <gazebo>
+        <plugin filename="libgrasp_fix_plugin.so" name="grasp_fix_plugin::GraspFixPlugin">
+            <left_finger_link>robotiq_85_left_finger_tip_link</left_finger_link>
+            <right_finger_link>robotiq_85_right_finger_tip_link</right_finger_link>
+            <gripper_joint>robotiq_85_left_knuckle_joint</gripper_joint>
+            <grasp_joint_threshold>0.375</grasp_joint_threshold> 
+        </plugin>
+    </gazebo> -->
+
+    <!-- testing  -->
+    <gazebo>
+        <plugin name="gz::sim::systems::DetachableJoint"
+                filename="libgz-sim-detachable-joint-system.so">
+        <parent_link>robotiq_85_left_finger_tip_link</parent_link>
+        <child_model>pick_object</child_model>
+        <child_link>pick_object_link</child_link>
+        <attach_topic>/attach_grasp/left_gripper_finger</attach_topic>
+        <detach_topic>/detach_grasp/left_gripper_finger</detach_topic>
+        <output_topic>/grasp_state/left_gripper_finger</output_topic>
+        <enabled>true</enabled>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin name="gz::sim::systems::DetachableJoint"
+                filename="libgz-sim-detachable-joint-system.so">
+        <parent_link>robotiq_85_right_finger_tip_link</parent_link>
+        <child_model>pick_object</child_model>
+        <child_link>pick_object_link</child_link>
+        <attach_topic>/attach_grasp/right_gripper_finger</attach_topic>
+        <detach_topic>/detach_grasp/right_gripper_finger</detach_topic>
+        <output_topic>/grasp_state/right_gripper_finger</output_topic>
+        <enabled>true</enabled>
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        </plugin>
+    </gazebo>
+
+    <!-- torque/force sensor on coupling_link -->
+    <gazebo reference="robotiq_85_base_joint">
+        <sensor name="force_torque" type="force_torque">
+            <topic>joint/ft_sensor_testing</topic>
+            <update_rate>20</update_rate>
+            <always_on>true</always_on>
+            <visualize>true</visualize> 
+            <force_torque name="bavy">
+                <!-- <frame>coupling</frame>
+                <measure_direction>_measureDir</measure_direction> -->
+                <!-- <frame>child</frame>
+                <measure_direction>child_to_parent</measure_direction> -->
+                <frame>sensor</frame>
+                <measure_direction>parent_to_child</measure_direction>
+            </force_torque>
+            <plugin filename="gz-sim-forcetorque-system" 
+            name="gz::sim::systems::ForceTorque" />
+        </sensor>
+    </gazebo>
+
+</robot>

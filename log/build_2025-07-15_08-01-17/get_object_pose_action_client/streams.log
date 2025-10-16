@@ -1,0 +1,31 @@
+[0.021s] Invoking command in '/home/rea/jazzy_glues_ws/build/get_object_pose_action_client': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/get_object_pose_action_client -- -j24 -l24
+[0.072s] [ 50%] [32mBuilding CXX object CMakeFiles/get_object_pose_action_client.dir/src/get_object_pose_action_client.cpp.o[0m
+[2.930s] [01m[K/home/rea/jazzy_glues_ws/src/get_object_pose_action_client/src/get_object_pose_action_client.cpp:[m[K In member function ‘[01m[Kvoid GetObjectPoseActionClient::[01;32m[Kfeedback_callback[m[K(rclcpp_action::ClientGoalHandle<grasping_msgs::action::FindGraspableObjects>::SharedPtr, std::shared_ptr<const grasping_msgs::action::FindGraspableObjects_Feedback_<std::allocator<void> > >)[m[K’:
+[2.930s] [01m[K/home/rea/jazzy_glues_ws/src/get_object_pose_action_client/src/get_object_pose_action_client.cpp:98:86:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Kaction_feedback[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[2.931s]    98 |            [01;35m[Kconst std::shared_ptr<const FindGraspableObjects::Feedback> action_feedback[m[K)
+[2.931s]       |            [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~[m[K
+[2.931s] 
+[5.796s] [100%] [32m[1mLinking CXX executable get_object_pose_action_client[0m
+[5.941s] [100%] Built target get_object_pose_action_client
+[5.950s] Invoked command in '/home/rea/jazzy_glues_ws/build/get_object_pose_action_client' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/get_object_pose_action_client -- -j24 -l24
+[5.951s] Invoking command in '/home/rea/jazzy_glues_ws/build/get_object_pose_action_client': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/get_object_pose_action_client
+[5.959s] -- Install configuration: ""
+[5.959s] -- Installing: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/lib/get_object_pose_action_client/get_object_pose_action_client
+[5.959s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/get_object_pose_action_client/lib/get_object_pose_action_client/get_object_pose_action_client" to ""
+[5.959s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client//launch
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/ament_index/resource_index/package_run_dependencies/get_object_pose_action_client
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/ament_index/resource_index/parent_prefix_path/get_object_pose_action_client
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/environment/ament_prefix_path.sh
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/environment/ament_prefix_path.dsv
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/environment/path.sh
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/environment/path.dsv
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/local_setup.bash
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/local_setup.sh
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/local_setup.zsh
+[5.960s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/local_setup.dsv
+[5.961s] -- Installing: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/package.dsv
+[5.961s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/ament_index/resource_index/packages/get_object_pose_action_client
+[5.961s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/cmake/get_object_pose_action_clientConfig.cmake
+[5.961s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/cmake/get_object_pose_action_clientConfig-version.cmake
+[5.961s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/get_object_pose_action_client/share/get_object_pose_action_client/package.xml
+[5.962s] Invoked command in '/home/rea/jazzy_glues_ws/build/get_object_pose_action_client' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/get_object_pose_action_client

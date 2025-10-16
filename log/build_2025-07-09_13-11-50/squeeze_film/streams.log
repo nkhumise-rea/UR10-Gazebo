@@ -1,0 +1,62 @@
+[0.019s] Invoking command in '/home/rea/jazzy_glues_ws/build/squeeze_film': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/squeeze_film -- -j24 -l24
+[0.073s] [ 50%] [32mBuilding CXX object CMakeFiles/squeeze_film.dir/src/squeeze_film_plugin.cc.o[0m
+[1.281s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KConfigure[m[K(const gz::sim::v8::Entity&, const std::shared_ptr<const sdf::v14::Element>&, gz::sim::v8::EntityComponentManager&, gz::sim::v8::EventManager&)[m[K’:
+[1.281s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:49:72:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_sdf[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.281s]    49 |                             [01;35m[Kconst std::shared_ptr<const sdf::Element> &_sdf[m[K,
+[1.281s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[1.281s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:51:52:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_eventMgr[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.281s]    51 |                             [01;35m[Kgz::sim::EventManager &_eventMgr[m[K)
+[1.281s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~[m[K
+[1.281s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KPreUpdate[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[1.281s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:129:56:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.281s]   129 | void SqueezeFilm::PreUpdate([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+[1.281s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:130:62:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   130 |                             [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+[1.282s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KUpdate[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:157:53:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   157 | void SqueezeFilm::Update([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+[1.282s]       |                          [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:158:59:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   158 |                          [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+[1.282s]       |                          [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KPostUpdate[m[K(const gz::sim::v8::UpdateInfo&, const gz::sim::v8::EntityComponentManager&)[m[K’:
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:164:57:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   164 | void SqueezeFilm::PostUpdate([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+[1.282s]       |                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:165:69:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   165 |                              [01;35m[Kconst gz::sim::EntityComponentManager &_ecm[m[K)
+[1.282s]       |                              [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:[m[K In member function ‘[01m[Kvirtual void squeeze_film::SqueezeFilm::[01;32m[KReset[m[K(const gz::sim::v8::UpdateInfo&, gz::sim::v8::EntityComponentManager&)[m[K’:
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:171:52:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_info[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   171 | void SqueezeFilm::Reset([01;35m[Kconst gz::sim::UpdateInfo &_info[m[K,
+[1.282s]       |                         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~[m[K
+[1.282s] [01m[K/home/rea/jazzy_glues_ws/src/squeeze_film/src/squeeze_film_plugin.cc:172:58:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[K_ecm[m[K’ [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wunused-parameter-Wunused-parameter]8;;[m[K]
+[1.282s]   172 |                         [01;35m[Kgz::sim::EntityComponentManager &_ecm[m[K)
+[1.282s]       |                         [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~[m[K
+[2.175s] [100%] [32m[1mLinking CXX shared library libsqueeze_film.so[0m
+[2.299s] [100%] Built target squeeze_film
+[2.308s] Invoked command in '/home/rea/jazzy_glues_ws/build/squeeze_film' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/squeeze_film -- -j24 -l24
+[2.308s] Invoking command in '/home/rea/jazzy_glues_ws/build/squeeze_film': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/squeeze_film
+[2.313s] -- Install configuration: ""
+[2.313s] -- Installing: /home/rea/jazzy_glues_ws/install/squeeze_film/lib/libsqueeze_film.so
+[2.314s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/squeeze_film/lib/libsqueeze_film.so" to ""
+[2.314s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/include
+[2.314s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/include/squeeze_film
+[2.314s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/package_run_dependencies/squeeze_film
+[2.314s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/parent_prefix_path/squeeze_film
+[2.314s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/ament_prefix_path.sh
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/ament_prefix_path.dsv
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/path.sh
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/environment/path.dsv
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.bash
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.sh
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.zsh
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/local_setup.dsv
+[2.315s] -- Installing: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/package.dsv
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/ament_index/resource_index/packages/squeeze_film
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/cmake/squeeze_filmConfig.cmake
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/cmake/squeeze_filmConfig-version.cmake
+[2.315s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/squeeze_film/share/squeeze_film/package.xml
+[2.315s] Invoked command in '/home/rea/jazzy_glues_ws/build/squeeze_film' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/squeeze_film

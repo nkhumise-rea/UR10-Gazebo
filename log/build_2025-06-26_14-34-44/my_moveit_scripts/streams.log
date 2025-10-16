@@ -1,0 +1,74 @@
+[0.019s] Invoking command in '/home/rea/jazzy_glues_ws/build/my_moveit_scripts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/my_moveit_scripts -- -j24 -l24
+[0.072s] [ 27%] Built target approach_retreat_trajectory
+[0.072s] [ 27%] Built target goal_pose_trajectory
+[0.072s] [ 27%] Built target kinematics_plugin_trajectory
+[0.073s] [ 36%] Built target pick_n_place_trajectory
+[0.073s] [ 54%] Built target gripper_control
+[0.073s] [ 54%] Built target draw_x_cartesian_trajectory
+[0.073s] [ 63%] Built target joint_space_trajectory
+[0.074s] [ 72%] Built target moveit_follow_target
+[0.076s] [ 81%] Built target double_motion_trajectory
+[0.076s] [ 86%] [32mBuilding CXX object CMakeFiles/perception_pick_n_place.dir/src/perception_pick_n_place.cpp.o[0m
+[0.090s] [ 95%] Built target cartesian_trajectory
+[3.547s] [01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:[m[K In member function ‘[01m[Kvoid PerceptionPickNPlace::[01;32m[Kplan_trajectory_cartesian[m[K()[m[K’:
+[3.547s] [01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:474:67:[m[K [01;35m[Kwarning: [m[K‘[01m[Kdouble moveit::planning_interface::MoveGroupInterface::[01;32m[KcomputeCartesianPath[m[K(const std::vector<geometry_msgs::msg::Pose_<std::allocator<void> > >&, double, double, moveit_msgs::msg::RobotTrajectory&, bool, moveit_msgs::msg::MoveItErrorCodes*)[m[K’ is deprecated: Drop jump_threshold [[01;35m[K]8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wdeprecated-declarations-Wdeprecated-declarations]8;;[m[K]
+[3.547s]   474 |     plan_fraction_robot_ = [01;35m[Kmove_group_robot_->computeCartesianPath([m[K
+[3.547s]       |                            [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^[m[K
+[3.547s]   475 | [01;35m[K                            cartesian_waypoints_,[m[K
+[3.547s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~[m[K                  
+[3.547s]   476 | [01;35m[K                            end_effector_step_,[m[K
+[3.547s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~[m[K                    
+[3.547s]   477 | [01;35m[K                            jump_threshold_,[m[K
+[3.547s]       |                             [01;35m[K~~~~~~~~~~~~~~~~[m[K                       
+[3.547s]   478 | [01;35m[K                            cartesian_trajectory_plan_)[m[K;
+[3.547s]       |                             [01;35m[K~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K            
+[3.547s] In file included from [01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/perception_pick_n_place.cpp:1[m[K:
+[3.547s] [01m[K/opt/ros/jazzy/include/moveit_ros_planning_interface/moveit/move_group_interface/move_group_interface.hpp:765:3:[m[K [01;36m[Knote: [m[Kdeclared here
+[3.547s]   765 |   [01;36m[KcomputeCartesianPath[m[K(const std::vector<geometry_msgs::msg::Pose>& waypoints, double eef_step,
+[3.547s]       |   [01;36m[K^~~~~~~~~~~~~~~~~~~~[m[K
+[5.965s] [100%] [32m[1mLinking CXX executable perception_pick_n_place[0m
+[6.221s] [100%] Built target perception_pick_n_place
+[6.228s] Invoked command in '/home/rea/jazzy_glues_ws/build/my_moveit_scripts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/rea/jazzy_glues_ws/build/my_moveit_scripts -- -j24 -l24
+[6.229s] Invoking command in '/home/rea/jazzy_glues_ws/build/my_moveit_scripts': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/my_moveit_scripts
+[6.236s] -- Install configuration: ""
+[6.236s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/joint_space_trajectory
+[6.236s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/goal_pose_trajectory
+[6.236s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/double_motion_trajectory
+[6.236s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/gripper_control
+[6.237s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/approach_retreat_trajectory
+[6.237s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/cartesian_trajectory
+[6.237s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/draw_x_cartesian_trajectory
+[6.237s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/kinematics_plugin_trajectory
+[6.237s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/pick_n_place_trajectory
+[6.238s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/moveit_follow_target
+[6.238s] -- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place
+[6.239s] -- Set non-toolchain portion of runtime path of "/home/rea/jazzy_glues_ws/install/my_moveit_scripts/lib/my_moveit_scripts/perception_pick_n_place" to ""
+[6.239s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/kinematics_plugin_trajectory.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/gripper_control.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/pick_n_place_trajectory.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/ready_to_move.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/draw_x_cartesian_trajectory.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/perception_pick_n_place.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/joint_space_trajectory.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/goal_pose_trajectory.launch.py
+[6.240s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/moveit_follow_target.launch.py
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/double_motion_trajectory.launch.py
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/approach_retreat_trajectory.launch.py
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/launch/cartesian_trajectory.launch.py
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/package_run_dependencies/my_moveit_scripts
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/parent_prefix_path/my_moveit_scripts
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.sh
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/ament_prefix_path.dsv
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.sh
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/environment/path.dsv
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.bash
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.sh
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.zsh
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/local_setup.dsv
+[6.241s] -- Installing: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.dsv
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/ament_index/resource_index/packages/my_moveit_scripts
+[6.241s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig.cmake
+[6.242s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/cmake/my_moveit_scriptsConfig-version.cmake
+[6.242s] -- Up-to-date: /home/rea/jazzy_glues_ws/install/my_moveit_scripts/share/my_moveit_scripts/package.xml
+[6.242s] Invoked command in '/home/rea/jazzy_glues_ws/build/my_moveit_scripts' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/rea/jazzy_glues_ws/build/my_moveit_scripts
