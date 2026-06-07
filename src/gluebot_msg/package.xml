@@ -3,8 +3,8 @@
 <package format="3">
   <name>gluebot_msg</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="rabs.mike@yahoo.com">rea</maintainer>
+  <description>Custom message and interface definitions for the gluebot system.</description>
+  <maintainer email="rabs.mike@yahoo.com">Rea Nkhumise</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

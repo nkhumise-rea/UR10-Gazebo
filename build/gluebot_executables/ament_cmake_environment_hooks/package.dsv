@@ -1,4 +1,0 @@
-source;share/gluebot_executables/local_setup.bash
-source;share/gluebot_executables/local_setup.dsv
-source;share/gluebot_executables/local_setup.sh
-source;share/gluebot_executables/local_setup.zsh

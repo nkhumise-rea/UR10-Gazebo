@@ -3,8 +3,8 @@
 <package format="3">
   <name>get_object_pose_action_client</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="rea@todo.todo">rea</maintainer>
+  <description>Action client for requesting the pose of detected objects for grasp planning.</description>
+  <maintainer email="rabs.mike@yahoo.com">Rea Nkhumise</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

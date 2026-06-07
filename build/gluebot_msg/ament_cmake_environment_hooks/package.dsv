@@ -1,4 +1,0 @@
-source;share/gluebot_msg/local_setup.bash
-source;share/gluebot_msg/local_setup.dsv
-source;share/gluebot_msg/local_setup.sh
-source;share/gluebot_msg/local_setup.zsh

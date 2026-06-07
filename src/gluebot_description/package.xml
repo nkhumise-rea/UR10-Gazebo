@@ -3,8 +3,8 @@
 <package format="3">
   <name>gluebot_description</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="rabs.mike@yahoo.com">rea</maintainer>
+  <description>URDF/Xacro description of the UR arm, gripper, and depth camera, with Gazebo and RViz launch files.</description>
+  <maintainer email="rabs.mike@yahoo.com">Rea Nkhumise</maintainer>
   <license>TODO: License declaration</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>

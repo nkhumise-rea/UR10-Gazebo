@@ -1,7 +1,0 @@
-[01m[K/home/rea/jazzy_glues_ws/src/my_moveit_scripts/src/pick_n_place_trajectory.cpp:8:10:[m[K [01;31m[Kfatal error: [m[Kgz/transport/Node.hh: No such file or directory
-    8 | #include [01;31m[K<gz/transport/Node.hh>[m[K
-      |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
-compilation terminated.
-gmake[2]: *** [CMakeFiles/pick_n_place_trajectory.dir/build.make:76: CMakeFiles/pick_n_place_trajectory.dir/src/pick_n_place_trajectory.cpp.o] Error 1
-gmake[1]: *** [CMakeFiles/Makefile2:365: CMakeFiles/pick_n_place_trajectory.dir/all] Error 2
-gmake: *** [Makefile:146: all] Error 2
